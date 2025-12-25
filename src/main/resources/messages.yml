@@ -1,0 +1,23 @@
+prefix: "&6[Огонек] &f"
+no-permission: "&cУ вас нет прав на эту команду!"
+player-not-found: "&cИгрок не найден!"
+invalid-number: "&cНекорректное число!"
+config-reloaded: "&aКонфиг успешно перезагружен!"
+
+streak:
+  your-streak: "&6Ваша серия: &e{days} дней"
+  player-streak: "&6Серия игрока {player}: &e{days} дней"
+  reset: "&aСерия игрока {player} сброшена"
+  set: "&aСерия игрока {player} установлена на {days} дней"
+  add: "&aК серии игрока {player} добавлено {days} дней"
+  current: |
+    &6═══ &fОгонек &6═══
+    &fТекущая серия: &e{current_days} дней
+    &fСтатус: {status}
+    &fСегодня отыграно: &e{played_time}/{required_time} минут
+    &fОгонек потухнет через &e{time_left} часов
+    &fСтанет серым через &e{next_increase} часов
+  status:
+    active: "&6Активен (желтый период)"
+    inactive: "&7Неактивен (серый период, можно увеличить)"
+    no-streak: "&cНет активной серии"

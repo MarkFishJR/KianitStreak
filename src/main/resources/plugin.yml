@@ -1,0 +1,22 @@
+name: KianitStreak
+version: 0.4.3
+main: com.kianit.streakplugin.StreakPlugin
+api-version: '1.21'
+description: Плагин на огонек SunDale
+author: Kianit
+load: POSTWORLD
+
+depend: [SunCoin]
+softdepend: [PlaceholderAPI]
+
+commands:
+  streak:
+    description: Управление огоньком
+
+    usage: /<command> [check|reset|set|add|reload] [игрок] [дни]
+    aliases: [st, огонек]
+
+permissions:
+  streak.admin:
+    description: Разрешение на администрирование серий
+    default: op
