@@ -177,11 +177,53 @@ public class StreakManager {
                             plugin.getLogger().warning("PointsAPI не найден! Не могу выдать награды за серию");
                             return;
                         }
-                        int reward = 10 + data.getStreakDays();
+                        int reward;
+
+
+                        switch (data.getStreakDays()) {
+                            case 10, 35, 40:
+                                reward = 10;
+                                break;
+                            case 15:
+                                reward = 5;
+                                break;
+                            case 20:
+                                reward = 20;
+                                break;
+                            case 30:
+                                reward = 30;
+                                break;
+                            case 55:
+                                reward = 25;
+                                break;
+                            case 60, 85:
+                                reward = 35;
+                                break;
+                            case 70, 75, 80, 90:
+                                reward = 60;
+                                break;
+                            case 50:
+                                reward = 100;
+                                break;
+                            case 100:
+                                reward = 150;
+                                break;
+                            default:
+                                if (data.getStreakDays() < 100) {
+                                    reward = 1;
+                                }
+                                else {
+                                    reward = 2;
+                                }
+                        }
+
                         pointsAPIClass.getMethod("addPoints", Player.class, int.class)
                                 .invoke(pointsAPI, player, reward);
                         player.sendMessage(ChatColor.GOLD + "🔥 Серия увеличена!");
                         player.sendMessage(ChatColor.GOLD + "+ " + reward + " SunCoin`ов за серию из §e" + data.getStreakDays() + " дней§a!");
+                        if (reward > 2) {
+                            player.sendMessage(ChatColor.GOLD +  "Ваша серия уже §e" + data.getStreakDays() + " дней§a, поздравляем!");
+                        }
                         plugin.getLogger().info("Выдано " + reward + " баллов игроку " + player.getName() + " за серию " + data.getStreakDays() + " дней");
 
                     } catch (ClassNotFoundException e) {
