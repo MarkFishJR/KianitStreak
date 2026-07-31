@@ -7,11 +7,11 @@
 
     <groupId>com.kianit</groupId>
     <artifactId>KianitStreak</artifactId>
-    <version>0.4.4-SNAPSHOT</version>
+    <version>0.4.5</version>
     <packaging>jar</packaging>
 
     <name>StreakPlugin</name>
-    <description>Система огоньков для SunDale</description>
+    <description>Система огоньков для KeepTime</description>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>

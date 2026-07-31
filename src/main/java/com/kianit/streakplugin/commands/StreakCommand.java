@@ -271,7 +271,6 @@ public class StreakCommand implements CommandExecutor, TabCompleter {
             if (args[0].equalsIgnoreCase("reload")) {
                 return Collections.emptyList();
             }
-            // Предлагаем имена игроков для других команд
             List<String> playerNames = new ArrayList<>();
             for (Player player : Bukkit.getOnlinePlayers()) {
                 playerNames.add(player.getName());

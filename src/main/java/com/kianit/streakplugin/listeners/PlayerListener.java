@@ -45,11 +45,11 @@ public class PlayerListener implements Listener {
 
                     if (playTimeSeconds >= 30) {
                         plugin.getStreakManager().updatePlayerPlayTime(uuid, playTimeSeconds);
-                        joinTimes.put(uuid, System.currentTimeMillis()); // Сбрасываем счетчик
+                        joinTimes.put(uuid, System.currentTimeMillis());
                     }
                 }
             }
-        }.runTaskTimer(plugin, 600L, 600L).getTaskId(); // Каждые 30 секунд
+        }.runTaskTimer(plugin, 600L, 600L).getTaskId();
 
         taskIds.put(uuid, taskId);
     }

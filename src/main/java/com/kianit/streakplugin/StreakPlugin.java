@@ -62,7 +62,6 @@ public class StreakPlugin extends JavaPlugin {
 
     private void startScheduler() {
         scheduler = Executors.newSingleThreadScheduledExecutor();
-        // Каждую минуту проверяем истечение периодов
         scheduler.scheduleAtFixedRate(() -> {
             streakManager.checkAllPlayersExpiry();
         }, 1, 1, TimeUnit.MINUTES);

@@ -19,7 +19,6 @@ public class StreakManager {
     private final Map<UUID, StreakData> cache = new HashMap<>();
 
 
-    // Конфиг
     private boolean enabled;
     private int requiredDays;
     private int requiredTime;
@@ -169,9 +168,14 @@ public class StreakManager {
                     player.sendMessage(ChatColor.GOLD + "🎉 Поздравляем! У вас появился огонек!");
                 }
                 if (player != null && player.isOnline()) {
+
+                    Class<?> pointsAPIClass = null;
                     try {
-                        Class<?> pointsAPIClass = Class.forName("com.kianit.points.PointsAPI");
-                        Object pointsAPI = Bukkit.getServicesManager().load(pointsAPIClass);
+                        pointsAPIClass = Class.forName("com.kianit.points.PointsAPI");
+                    } catch (ClassNotFoundException e) {
+                        throw new RuntimeException(e);
+                    }
+                    Object pointsAPI = Bukkit.getServicesManager().load(pointsAPIClass);
 
                         if (pointsAPI == null) {
                             plugin.getLogger().warning("PointsAPI не найден! Не могу выдать награды за серию");
@@ -182,10 +186,10 @@ public class StreakManager {
 
                         switch (data.getStreakDays()) {
                             case 10, 35, 40:
-                                reward = 10;
+                                reward = 25;
                                 break;
                             case 15:
-                                reward = 5;
+                                reward = 15;
                                 break;
                             case 20:
                                 reward = 20;
@@ -210,31 +214,31 @@ public class StreakManager {
                                 break;
                             default:
                                 if (data.getStreakDays() < 100) {
-                                    reward = 1;
+                                    reward = 10;
                                 }
                                 else {
-                                    reward = 2;
+                                    reward = 15;
                                 }
                         }
 
+                    try {
                         pointsAPIClass.getMethod("addPoints", Player.class, int.class)
                                 .invoke(pointsAPI, player, reward);
-                        player.sendMessage(ChatColor.GOLD + "🔥 Серия увеличена!");
-                        player.sendMessage(ChatColor.GOLD + "+ " + reward + " SunCoin`ов за серию из §e" + data.getStreakDays() + " дней§a!");
-                        if (reward > 2) {
-                            player.sendMessage(ChatColor.GOLD +  "Ваша серия уже §e" + data.getStreakDays() + " дней§a, поздравляем!");
-                        }
-                        plugin.getLogger().info("Выдано " + reward + " баллов игроку " + player.getName() + " за серию " + data.getStreakDays() + " дней");
-
-                    } catch (ClassNotFoundException e) {
+                    } catch (IllegalAccessException e) {
                         throw new RuntimeException(e);
                     } catch (InvocationTargetException e) {
-                        throw new RuntimeException(e);
-                    } catch (IllegalAccessException e) {
                         throw new RuntimeException(e);
                     } catch (NoSuchMethodException e) {
                         throw new RuntimeException(e);
                     }
+                    player.sendMessage(ChatColor.GOLD + "🔥 Серия увеличена!");
+                        player.sendMessage(ChatColor.GOLD + "+ " + reward + " KeepCoins за серию из " + data.getStreakDays() + " дней!");
+                        if (reward > 2) {
+                            player.sendMessage(ChatColor.GOLD +  "Ваша серия уже §e" + data.getStreakDays() + " дней" + ChatColor.GOLD + ", поздравляем!");
+                        }
+                        plugin.getLogger().info("Выдано " + reward + " баллов игроку " + player.getName() + " за серию " + data.getStreakDays() + " дней");
+
+
                 }
             } else {
                 savePlayerData(data);
